@@ -2,7 +2,7 @@
 <html lang="es">
 <meta name="apple-mobile-web-app-title" content="Archivo">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Archivo</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Jost:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
 <link rel="manifest" id="mani"><link rel="apple-touch-icon" id="touch"><link rel="icon" type="image/png" id="fav">
@@ -271,6 +271,82 @@ button:active{transform:scale(.97)}
   width: auto;
   opacity: 0.7;
   display: block;
+}
+
+/* === Versión celular estática y natural (no afecta PC >= 900px) === */
+@media (max-width: 899px) {
+  html, body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  body {
+    padding: 12px 14px calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+  #tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 4px;
+    margin: 0;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+    flex-wrap: nowrap;
+  }
+  #tabs button {
+    height: 42px;
+    padding: 0 14px;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  #tabs #add,
+  #tabs [data-go=ajustes],
+  #tabs #theme {
+    width: 42px;
+    padding: 0;
+  }
+  header {
+    order: 0;
+    margin-top: 10px;
+  }
+  section {
+    order: 1;
+  }
+  .firma {
+    order: 2;
+    padding: 24px 0 16px;
+  }
+  #chips,
+  .opts,
+  #grid,
+  #tiles,
+  .rows,
+  #icons {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  button:active {
+    transform: none;
+  }
 }
 </style>
 <div id="splash" aria-hidden="true">
