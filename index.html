@@ -138,18 +138,21 @@ button:active{transform:scale(.97)}
 #tabs{position:static;background:none;border:0;padding:0;margin:0;justify-content:flex-start;max-width:none;box-shadow:none}
 #tabs button{flex:none;max-width:none;justify-content:center}
 .card[data-q="1"] .info>span{background:#F8F9FC}
+.filters{display:flex}.filters>.dd{flex:1;min-width:0}.filters .dd summary{display:block;box-sizing:border-box;text-align:center}.filters .dd:last-of-type .opts{left:auto;right:0}
+#tabs{flex-wrap:wrap}#qr svg,#scan img{display:block;margin:10px auto;max-width:220px;width:100%;height:auto}#qr svg{background:#fff}#reader{max-width:420px;margin:12px auto}#result{max-width:420px;margin:auto;text-align:center}#result textarea{width:100%;box-sizing:border-box}
 </style>
 <header><h1>Mis insignias</h1><span class="mut" id="stats">Cargando…</span></header>
 <section id="inicio">
 <div class="search"><input id="q" placeholder="Busca tu insignia…" aria-label="Buscar"></div>
 <div id="chips"></div>
-<div class="bar filters"><details class="dd" id="dfc"><summary>Categorías ▾</summary><div class="opts"></div></details><details class="dd" id="dfs" hidden><summary>Subcategorías ▾</summary><div class="opts"></div></details><details class="dd" id="dff"><summary>Filtros ▾</summary><div class="opts"></div></details>
+<div class="bar filters"><details class="dd" id="dfc" hidden><summary>Categorías ▾</summary><div class="opts"></div></details><details class="dd" id="dfs" hidden><summary>Subcategorías ▾</summary><div class="opts"></div></details><details class="dd" id="dfq"><summary>Cantidad ▾</summary><div class="opts"></div></details><details class="dd" id="dfo"><summary>Ordenar ▾</summary><div class="opts"></div></details>
 <select id="fc" hidden></select><select id="fs" hidden></select><select id="fq" hidden aria-label="Cantidad"><option value="">Cualquier cantidad</option><option value="1">Solo 1</option><option value="rep">Repetidas (2 o más)</option></select><select id="ord" hidden aria-label="Orden"><option value="az">A → Z</option><option value="za">Z → A</option><option value="new">Recientes</option><option value="mas">Mayor cantidad</option><option value="menos">Menor cantidad</option></select></div>
 <div class="bar"><button id="all" hidden>Seleccionar todo</button><button id="none" hidden>Deseleccionar todo</button><button id="delsel" hidden></button><button class="pri" id="done" hidden>Listo</button></div>
 <div id="msg" role="status"></div>
 <div id="grid"></div>
 </section>
 <section id="cats_v" hidden><h2>Categorías</h2><div id="tiles"></div></section>
+<section id="scan" hidden><h2>Escanear</h2><div class="bar" style="justify-content:center"><button class="pri" id="cam">Abrir cámara</button></div><div id="reader"></div><div id="result" aria-live="polite"></div></section>
 <section id="ajustes" hidden><h2>Ajustes</h2><div class="rows">
 <button id="selbtn">Seleccionar</button>
 <button id="hidebtn">👁️ Dejar de visualizar</button>
@@ -158,7 +161,7 @@ button:active{transform:scale(.97)}
 <button id="theme">🌙 Modo nocturno</button>
 <button id="login">🌸 Entrar</button>
 </div></section>
-<nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button data-go="cats_v" aria-label="Categorías">Categorías</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
+<nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button data-go="cats_v" aria-label="Categorías">Categorías</button><button data-go="scan">Escanear</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
 <dialog id="ldlg"><label>Correo<input id="email" type="email" autocomplete="username"></label><label>Contraseña<input id="pass" type="password" autocomplete="current-password"></label><div id="lerr" role="alert"></div><div class="bar"><button class="pri" id="lok">Entrar</button><button id="lno">Cerrar</button></div></dialog>
 <dialog id="view">
 <div style="display:flex;justify-content:space-between"><button id="vclose" aria-label="Volver">‹ Volver</button><button id="vedit">✏️ Editar</button></div>
@@ -178,6 +181,8 @@ button:active{transform:scale(.97)}
 <div class="bar"><button class="pri" id="save">Guardar</button><button id="next">Guardar y otra</button><button id="close">Cerrar</button><button id="del">Borrar</button></div>
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),F=['nombre','categoria','subcategoria','cantidad','origen','anio','notas'];
 let db,assets,dl,items=[],cur=null,sure=false,busy=false,selecting=false,armed=false,deleting=false,hideMode=false;
@@ -190,7 +195,7 @@ function show(i){
  const wrapV=el('div','pic');wrapV.append(pic);
  const dl_=el('dl');
  for(const [k,v] of [['Categoría',i.categoria],['Subcategoría',i.subcategoria],['Cantidad',i.cantidad||1],['Origen / Evento',i.origen],['Año',i.anio]]){const r=el('div');r.append(el('dt','',k),el('dd','',v||'—'));dl_.append(r)}
- $('vbody').replaceChildren(wrapV,el('h2','',i.nombre||'Sin nombre'),el('p','mut',i.notas||''),dl_);
+ $('vbody').replaceChildren(wrapV,el('h2','',i.nombre||'Sin nombre'),el('p','mut',i.notas||''),dl_,qrBox(i));
  if(!$('view').open)$('view').showModal();
 }
 function suggest(){
@@ -204,14 +209,8 @@ function menu(sel,box,fallback){
  box.querySelector('summary').textContent=($(sel).value?$(sel).selectedOptions[0].text:fallback)+' ▾';
  box.querySelector('.opts').replaceChildren(...[...$(sel).options].map(o=>{const b=el('button','',o.text);b.setAttribute('aria-pressed',o.value===$(sel).value);b.onclick=()=>{$(sel).value=o.value;box.open=false;render()};return b}));
 }
-function menuFiltros(){
- const parts=[];
- for(const [t,sel] of [['Cantidad','fq'],['Ordenar','ord']]){
-  parts.push(el('div','gt',t),...[...$(sel).options].map(o=>{const b=el('button','',o.text);b.setAttribute('aria-pressed',o.value===$(sel).value);b.onclick=()=>{$(sel).value=o.value;render()};return b}));
- }
- $('dff').querySelector('.opts').replaceChildren(...parts);
-}
 function go(v){
+ if(v!=='scan')stopCam();
  for(const x of document.querySelectorAll('section'))x.hidden=x.id!==v;
  for(const x of document.querySelectorAll('[data-go]'))x.setAttribute('aria-current',x.dataset.go===v);
  scrollTo(0,0);
@@ -223,7 +222,7 @@ function categorias(){
  const vis=items.filter(i=>!document.body.classList.contains('ro')||!i.oculta);
  $('tiles').replaceChildren(...all.slice(1).map(o=>{const b=el('button'),f=vis.find(i=>i.categoria===o.value&&i.foto),n=vis.filter(i=>i.categoria===o.value).length;if(!n)return '';if(f){const p=el('img');p.src=FOTOS+f.foto;p.alt='';p.loading='lazy';b.append(p)}else b.append(el('div','vacio'));b.append(el('span','',o.value+' · '+n));b.onclick=()=>{pick(o.value);go('inicio')};return b}));
 }
-function menus(){categorias();menu('fs',$('dfs'),'Subcategorías');menuFiltros()}
+function menus(){categorias();menu('fs',$('dfs'),'Subcategorías');menu('fq',$('dfq'),'Cantidad');menu('ord',$('dfo'),'Ordenar')}
 function render(){
  const q=$('q').value.toLowerCase(),c=$('fc').value,cats=[...new Set(items.map(i=>i.categoria).filter(Boolean))].sort();
  $('fc').replaceChildren(new Option('Todas las categorías',''),...cats.map(x=>new Option(x,x)));
@@ -404,6 +403,56 @@ function tema(t){document.documentElement.dataset.theme=t;$('theme').textContent
 let guardado='';try{guardado=localStorage.getItem('tema')||''}catch(e){}
 tema(guardado||'light');
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';tema(t);try{localStorage.setItem('tema',t)}catch(e){}};
+// código, QR, escáner y ubicación privada
+let qrOpen=null,cam=null,camRun=0;
+function qrBox(i){
+ const box=el('div');if(!i.codigo)return box;
+ const b=el('button'),q=el('div');q.id='qr';
+ const paint=()=>{const on=qrOpen===i.id;b.textContent=on?'Ocultar código QR':'Mostrar código QR';q.innerHTML='';if(on){const c=qrcode(0,'M');c.addData(i.codigo);c.make();q.innerHTML=c.createSvgTag({cellSize:6,margin:24,scalable:true})}};
+ b.onclick=()=>{qrOpen=qrOpen===i.id?null:i.id;paint()};paint();
+ box.append(el('p','','Código: '+i.codigo),el('h3','','Código QR'),b,q);return box;
+}
+async function stopCam(){
+ camRun++;const c=cam;cam=null;$('cam').textContent='Abrir cámara';
+ if(c)try{await c.stop();c.clear()}catch(e){}
+}
+$('cam').onclick=async()=>{
+ if(cam)return stopCam();
+ const run=++camRun,c=new Html5Qrcode('reader');cam=c;
+ $('cam').textContent='Cerrar cámara';$('result').replaceChildren();
+ try{
+  await c.start({facingMode:'environment'},{fps:10,qrbox:220},text=>{if(run!==camRun)return;stopCam();found(text.trim())});
+  if(run!==camRun){await c.stop();c.clear()}
+ }catch(e){if(run===camRun){stopCam();$('result').textContent='No se pudo abrir la cámara. Revisa el permiso del navegador.'}}
+};
+async function found(code){
+ const out=$('result');
+ if(!/^\d{6}$/.test(code)){out.textContent='Ese QR no es de una insignia.';return}
+ const r=await sb.from('insignias').select('*').eq('codigo',code).maybeSingle();
+ if(r.error||!r.data||(!logged&&r.data.oculta)){out.textContent=r.error?'No se pudo buscar: '+r.error.message:'No existe una insignia con el código '+code+'.';return}
+ const i=r.data,loc=el('div');out.replaceChildren();
+ if(i.foto){const p=el('img');p.src=FOTOS+i.foto;p.alt='';out.append(p)}
+ out.append(el('h2','',i.nombre||'Sin nombre'),el('p','','Código: '+code),el('p','mut',[i.categoria,i.subcategoria,'x'+(i.cantidad||1),i.origen,i.anio].filter(Boolean).join(' · ')),el('p','',i.notas||''),loc);
+ place(i,loc);
+}
+async function place(i,loc){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){loc.textContent='Inicia sesión y vuelve a escanear para ver la ubicación.';return}
+ const t=()=>sb.from('ubicaciones_privadas');
+ const r=await t().select('ubicacion').eq('insignia_id',i.id).maybeSingle();
+ if(r.error){loc.textContent='No se pudo leer la ubicación: '+r.error.message;return}
+ const now=r.data?r.data.ubicacion:'',edit=el('button','',now?'Editar ubicación':'Agregar ubicación');
+ loc.replaceChildren(el('h3','','Ubicación'),el('p','',now||'Sin registrar'),edit);
+ edit.onclick=()=>{
+  const x=el('textarea'),save=el('button','pri','Guardar'),del=el('button','','Eliminar'),err=el('p');x.value=now;x.placeholder='Caja 4 / Bolsa 10';del.hidden=!now;
+  const done=q=>{if(q.error)err.textContent='No se pudo guardar: '+q.error.message;else place(i,loc)};
+  save.onclick=async()=>{const v=x.value.trim();if(!v){err.textContent='Escribe una ubicación.';return}done(await t().upsert({insignia_id:i.id,user_id:session.user.id,ubicacion:v,actualizado:new Date().toISOString()},{onConflict:'insignia_id,user_id'}))};
+  del.onclick=async()=>done(await t().delete().eq('insignia_id',i.id));
+  loc.replaceChildren(x,save,del,err);
+ };
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
+sb.auth.onAuthStateChange((e,s)=>{if(!s){$('result').replaceChildren()}});
 sb.auth.onAuthStateChange((e,s)=>mode(s));
 load();
 </script>
