@@ -156,6 +156,7 @@ button:active{transform:scale(.97)}
 #icons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;margin:auto}@media(min-width:700px){#icons{grid-template-columns:repeat(3,1fr)}}
 #icons a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:0;border-radius:18px;background:var(--card);color:var(--ink)}#icons img{width:100%;max-width:120px;border-radius:24px}
 #icons button[aria-pressed=true]{outline:2.5px solid var(--ink)}#icons img{border:1px solid var(--line)}
+.ro #iconbox{display:none}
 </style>
 <header><h1>Mis insignias</h1><span class="mut" id="stats">Cargando…</span></header>
 <section id="inicio">
@@ -175,7 +176,7 @@ button:active{transform:scale(.97)}
 <label class="btn">📷 Subir varias fotos<input type="file" id="many" accept="image/*" multiple hidden disabled></label>
 <button id="csv" hidden>Descargar CSV</button>
 <button id="login">🌸 Entrar</button>
-</div><h3 style="text-align:center">Icono de la app</h3><p class="mut" style="text-align:center">Elígelo antes de instalar la app. Si ya está instalada, bórrala y vuelve a agregarla.</p><div id="icons"></div></section>
+</div><div id="iconbox"><h3 style="text-align:center">Icono de la app</h3><p class="mut" style="text-align:center">Elígelo antes de instalar la app. Si ya está instalada, bórrala y vuelve a agregarla.</p><div id="icons"></div></div></section>
 <nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button id="theme">🌙</button><button data-go="scan">Escanear</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
 <dialog id="ldlg"><label>Correo<input id="email" type="email" autocomplete="username"></label><label>Contraseña<input id="pass" type="password" autocomplete="current-password"></label><div id="lerr" role="alert"></div><div class="bar"><button class="pri" id="lok">Entrar</button><button id="lno">Cerrar</button></div></dialog>
 <dialog id="view">
