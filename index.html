@@ -305,6 +305,15 @@ button:active{transform:scale(.97)}
     transform: none;
   }
 }
+
+/* === Compartir === */
+#tabs #share{width:44px;padding:0;display:grid;place-items:center}
+#sdlg h3{margin:0 0 12px}
+#sh-qr{background:#fff;border-radius:14px;padding:8px}
+#sh-qr svg{display:block;width:100%;height:auto}
+#sh-url{width:100%;margin-top:10px}
+#sdlg .bar{margin:10px 0 0}#sdlg .bar button{border-radius:999px}
+@media(max-width:430px){#tabs{gap:5px}#tabs button{padding:0 12px}}
 </style>
 <div id="splash" aria-hidden="true">
   <div class="splash-title">ARCHIVO</div>
@@ -330,8 +339,15 @@ button:active{transform:scale(.97)}
 <button id="login">🌸 Entrar</button>
 </div><div id="iconbox"><h3 style="text-align:center">Icono de la app</h3><p class="mut" style="text-align:center">Elígelo antes de instalar la app. Si ya está instalada, bórrala y vuelve a agregarla.</p><div id="icons"></div></div></section>
 <footer class="firma"><img src="data:image/png;base64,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" alt="by Clara."></footer>
-<nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button id="theme">🌙</button><button data-go="scan">Escanear</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
+<nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button id="theme">🌙</button><button type="button" id="share" aria-label="Compartir" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button data-go="scan">Escanear</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
 <dialog id="ldlg"><label>Correo<input id="email" type="email" autocomplete="username"></label><label>Contraseña<input id="pass" type="password" autocomplete="current-password"></label><div id="lerr" role="alert"></div><div class="bar"><button class="pri" id="lok">Entrar</button><button id="lno">Cerrar</button></div></dialog>
+<dialog id="sdlg" aria-labelledby="sh-title">
+<h3 id="sh-title">Comparte Archivo</h3>
+<div id="sh-qr" role="img" aria-label="Código QR del enlace"></div>
+<input id="sh-url" readonly aria-label="Enlace">
+<div class="bar"><button type="button" class="pri" id="sh-copy">Copiar enlace</button><button type="button" id="sh-send">Enviar…</button><button type="button" id="sh-close">Cerrar</button></div>
+<div id="sh-msg" role="status"></div>
+</dialog>
 <dialog id="view">
 <div style="display:flex;justify-content:space-between"><button id="vclose" aria-label="Volver">‹ Volver</button><button id="vedit">✏️ Editar</button></div>
 <div id="vbody"></div>
@@ -635,6 +651,20 @@ async function place(i,loc){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
 sb.auth.onAuthStateChange((e,s)=>{if(!s){$('result').replaceChildren()}});
 $('catback').onclick=()=>{$('fc').value=$('fs').value='';render();go('inicio')};
+// compartir: QR, copiar y enviar
+const enlace=location.origin+location.pathname;
+$('share').onclick=()=>{
+ $('sh-url').value=enlace;$('sh-msg').textContent='';$('sh-send').hidden=!navigator.share;
+ try{const c=qrcode(0,'M');c.addData(enlace);c.make();$('sh-qr').innerHTML=c.createSvgTag({cellSize:6,margin:24,scalable:true})}
+ catch(e){$('sh-qr').textContent='No se pudo crear el código QR.'}
+ $('sdlg').showModal();
+};
+$('sh-copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(enlace);$('sh-msg').textContent='Enlace copiado.'}
+ catch(e){$('sh-url').select();$('sh-msg').textContent='No se pudo copiar. El enlace quedó seleccionado para copiarlo a mano.'}
+};
+$('sh-send').onclick=()=>navigator.share({title:'Archivo',url:enlace}).catch(()=>{});
+$('sh-close').onclick=()=>$('sdlg').close();
 // elegir el icono de la app
 for(const n of ['Pez','Gato','Conejo','Caramelo','Gorro','Espirales']){
  const id=n.toLowerCase(),on=id===ICONO,x=el('button'),p=el('img');p.src='iconos/'+id+'-192.png';p.alt='';
