@@ -214,7 +214,14 @@ function menu(sel,box,fallback){
  box.querySelector('summary').textContent=($(sel).value?$(sel).selectedOptions[0].text:fallback)+' ▾';
  box.querySelector('.opts').replaceChildren(...[...$(sel).options].map(o=>{const b=el('button','',o.text);b.setAttribute('aria-pressed',o.value===$(sel).value);b.onclick=()=>{$(sel).value=o.value;box.open=false;render()};return b}));
 }
+function limpiar(){
+ for(const id of ['q','fc','fs','fq'])$(id).value='';
+ $('ord').value='az';
+ document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);
+ render();
+}
 function go(v){
+ if(v!=='inicio')limpiar();
  if(v!=='scan')stopCam();
  for(const x of document.querySelectorAll('section'))x.hidden=x.id!==v;
  for(const x of document.querySelectorAll('[data-go]'))x.setAttribute('aria-current',x.dataset.go===v);
@@ -401,7 +408,7 @@ $('lok').onclick=enter;
 $('pass').onkeydown=e=>{if(e.key==='Enter')enter()};
 document.body.classList.add('ro');
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
- if(b.dataset.go==='inicio'){for(const id of ['q','fc','fs','fq'])$(id).value='';render()}
+ if(b.dataset.go==='inicio')limpiar();
  go(b.dataset.go);
 });
 for(const id of ['selbtn','hidebtn'])$(id).addEventListener('click',()=>go('inicio'));
