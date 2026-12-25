@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mis insignias</title>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Jost:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#222;--mut:#6b675f;--line:#ddd8cc;--acc:#2f6b4f;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 :root[data-theme=dark]{--bg:#171915;--card:#22251f;--ink:#eee;--mut:#a5a89f;--line:#393d34;--acc:#8fd0ac;--on:#10261b;color-scheme:dark}
@@ -79,28 +79,90 @@ dialog,#vbody img,#vbody .ph{border:1.5px solid var(--line);border-radius:22px;b
 #vbody .pic{display:grid;place-items:center;aspect-ratio:1;padding:16px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;margin:10px 0;overflow:hidden}
 #vbody .pic img,#vbody .pic .ph{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:auto;border:0;background:none;margin:0;padding:0;border-radius:0;display:block}
 #vbody .pic img{mix-blend-mode:multiply;object-fit:contain}
+header{text-align:center}header h1{margin:8px 0}
+body{padding-bottom:110px}
+section h2{text-align:center;margin:18px 0 12px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+#chips button{flex:none;border-radius:999px}#chips button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+#tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){#tiles{grid-template-columns:repeat(3,1fr)}}
+#tiles button{aspect-ratio:4/5;display:flex;flex-direction:column;padding:8px;border-radius:20px;min-width:0}
+#tiles img{flex:1;min-height:0;width:100%;object-fit:contain;mix-blend-mode:multiply;background:#FFFDF8;border-radius:14px}
+#tiles span{padding-top:6px;font-weight:600;overflow-wrap:anywhere}
+.rows{display:flex;flex-direction:column;gap:8px;max-width:600px;margin:auto}
+.rows button,.rows .btn{text-align:left;padding:14px 16px}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1.5px solid var(--line)}
+#tabs button{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;border:0;padding:4px;font-size:20px;background:none}
+#tabs small{font-size:12px}#tabs [aria-current=true]{background:var(--sage);color:#1f1f1f}
+:root[data-theme=dark]{--bg:#171715;--card:#24231f;--ink:#f1eee6;--mut:#aaa59a;--line:#77736a;--acc:#f1eee6;--on:#171715;color-scheme:dark}
+:root[data-theme=dark] .card .pic,:root[data-theme=dark] #vbody .pic{background:#FFFDF8}
+#stats,.card .info>span{color:#1f1f1f}
+/* estilo agenda de colores */
+:root{--bg:#E8E7E3;--card:#FFFFFF;--ink:#1C1B1A;--mut:#6E6B67;--line:#C9C6C0;--acc:#000;--on:#fff;--sage:#fff}
+:root[data-theme=dark]{--bg:#171716;--card:#252523;--ink:#F2F0EB;--mut:#A8A49D;--line:#46443F;--acc:#F2F0EB;--on:#171716;--sage:#252523}
+body,header h1,section h2,#vbody h2{font-family:"Instrument Sans",system-ui,sans-serif}
+body{max-width:720px;padding:16px 14px 32px;display:flex;flex-direction:column}
+header{order:1}section{order:2}
+header h1{font-size:clamp(52px,17vw,88px);font-weight:500;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:18px 0 12px}
+section h2{font-weight:500}#vbody h2{font-weight:500;font-size:40px;text-transform:none}
+#stats{background:none;border:0;padding:0;color:var(--mut)}
+input,select,textarea,button,.btn,.opts,dialog,#vbody dl div{border:1px solid var(--line);border-radius:22px}
+#q,#chips button,.opts button,.bar button,.dd summary{border-radius:999px}
+.pri,#chips button[aria-pressed=true],.opts button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.search{margin-top:18px}
+#tabs{order:0;display:flex;gap:8px;align-items:center}
+#tabs button{height:46px;padding:0 18px;border-radius:999px;background:none;border:1px solid var(--line)}
+#tabs [aria-current=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#tabs #add,#tabs [data-go=ajustes]{width:46px;padding:0;display:grid;place-items:center;background:var(--card);border:0}
+#tabs #add{margin-left:auto;font-size:26px}
+#tabs [data-go=ajustes][aria-current=true]{background:var(--acc)}
+.ro #tabs #add{display:none}.ro #tabs [data-go=ajustes]{margin-left:auto}
+#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#grid,#tiles{display:grid;grid-template-columns:1fr;gap:8px}
+.card,#tiles button{--bgc:#E5B975;--fg:#4A3210;background:var(--bgc);color:var(--fg);border:0;border-radius:30px;padding:20px;width:100%}
+.card:nth-child(5n+2),#tiles button:nth-child(5n+2){--bgc:#A9B7BA;--fg:#24363A}
+.card:nth-child(5n+3),#tiles button:nth-child(5n+3){--bgc:#BDB4CC;--fg:#3D3257}
+.card:nth-child(5n+4),#tiles button:nth-child(5n+4){--bgc:#CC9DA4;--fg:#5A2029}
+.card:nth-child(5n),#tiles button:nth-child(5n){--bgc:#9FCBC9;--fg:#0F4A47}
+.card{flex-direction:row-reverse;align-items:stretch;gap:14px}
+.card .pic{flex:none;align-self:flex-start;width:104px;height:104px;padding:10px;border:0;border-radius:50%;background:#fff;overflow:hidden}
+.card .pic img{mix-blend-mode:multiply}
+.card .info{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:14px}
+.card .info>div{flex:1;background:none;border:0;padding:0;text-align:left}
+.card .info strong{font-size:28px;line-height:1.1;font-weight:500}.card .info .mut{color:var(--fg);font-size:15px}
+.card .info>span{background:var(--fg)!important;color:#fff;border:0;border-radius:999px;padding:6px 16px;font-size:13px}
+#tiles button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:130px;text-align:left}
+#tiles span{order:-1;font-size:32px;font-weight:500;line-height:1.1;overflow-wrap:anywhere}
+#tiles img{flex:none;width:96px;height:96px;border-radius:50%;background:#fff;padding:8px;object-fit:contain;mix-blend-mode:normal}
+.rows button,.rows .btn{background:var(--card);border:0}
+button:active{transform:scale(.97)}
+header{text-align:left}section h2{text-align:left}.card .info .mut{padding:0}
+#tabs{border:0;position:static;background:none;padding:0;margin:0;justify-content:flex-start;max-width:none;box-shadow:none}
+#tabs button{flex:none;max-width:none;font-size:15px;justify-content:center}
+#tabs #buscar{display:none}#tiles button{aspect-ratio:auto;flex-direction:row}
 </style>
-<div style="text-align:right"><button id="login" aria-label="Entrar">🌸</button></div>
-<h1 class="title">Mis insignias</h1>
-<div style="text-align:center"><span class="mut" id="stats">Cargando…</span></div>
-<div class="bar">
-<button class="pri" id="add" disabled>+ Agregar</button>
-<label class="btn">📷 Subir varias fotos<input type="file" id="many" accept="image/*" multiple hidden disabled></label>
-<button id="csv" hidden>Descargar CSV</button>
-<button id="selbtn">Seleccionar</button>
-<button id="hidebtn">👁️ Dejar de visualizar</button>
-<button id="all" hidden>Seleccionar todo</button>
-<button id="none" hidden>Deseleccionar todo</button>
-<button id="delsel" hidden></button>
-</div>
-<div class="search"><input id="q" placeholder="Buscar…" aria-label="Buscar"></div>
-<div class="bar filters"><details class="dd" id="dfc"><summary>Categorías ▾</summary><div class="opts"></div></details><details class="dd" id="dfs" hidden><summary>Subcategorías ▾</summary><div class="opts"></div></details><details class="dd" id="dff"><summary>Filtros ▾</summary><div class="opts"></div></details>
+<header><h1>Mis insignias</h1><span class="mut" id="stats">Cargando…</span></header>
+<section id="inicio">
+<div class="search"><input id="q" placeholder="Busca tu insignia…" aria-label="Buscar"></div>
+<div id="chips"></div>
+<div class="bar filters"><details class="dd" id="dfc" hidden><summary>Categorías ▾</summary><div class="opts"></div></details><details class="dd" id="dfs" hidden><summary>Subcategorías ▾</summary><div class="opts"></div></details><details class="dd" id="dff"><summary>Filtros ▾</summary><div class="opts"></div></details>
 <select id="fc" hidden></select><select id="fs" hidden></select><select id="fq" hidden aria-label="Cantidad"><option value="">Cualquier cantidad</option><option value="1">Solo 1</option><option value="rep">Repetidas (2 o más)</option></select><select id="ord" hidden aria-label="Orden"><option value="az">A → Z</option><option value="za">Z → A</option><option value="new">Recientes</option><option value="mas">Mayor cantidad</option><option value="menos">Menor cantidad</option></select></div>
+<div class="bar"><button id="all" hidden>Seleccionar todo</button><button id="none" hidden>Deseleccionar todo</button><button id="delsel" hidden></button><button class="pri" id="done" hidden>Listo</button></div>
 <div id="msg" role="status"></div>
 <div id="grid"></div>
+</section>
+<section id="cats_v" hidden><h2>Categorías</h2><div id="tiles"></div></section>
+<section id="ajustes" hidden><h2>Ajustes</h2><div class="rows">
+<button id="selbtn">Seleccionar</button>
+<button id="hidebtn">👁️ Dejar de visualizar</button>
+<label class="btn">📷 Subir varias fotos<input type="file" id="many" accept="image/*" multiple hidden disabled></label>
+<button id="csv" hidden>Descargar CSV</button>
+<button id="theme">🌙 Modo nocturno</button>
+<button id="login">🌸 Entrar</button>
+</div></section>
+<nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button data-go="cats_v" aria-label="Categorías">Categorías</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
 <dialog id="ldlg"><label>Correo<input id="email" type="email" autocomplete="username"></label><label>Contraseña<input id="pass" type="password" autocomplete="current-password"></label><div id="lerr" role="alert"></div><div class="bar"><button class="pri" id="lok">Entrar</button><button id="lno">Cerrar</button></div></dialog>
 <dialog id="view">
-<div style="display:flex;justify-content:space-between"><button id="vclose" aria-label="Cerrar">✕</button><button id="vedit">✏️ Editar</button></div>
+<div style="display:flex;justify-content:space-between"><button id="vclose" aria-label="Volver">‹ Volver</button><button id="vedit">✏️ Editar</button></div>
 <div id="vbody"></div>
 </dialog>
 <dialog id="dlg">
@@ -150,7 +212,19 @@ function menuFiltros(){
  }
  $('dff').querySelector('.opts').replaceChildren(...parts);
 }
-function menus(){menu('fc',$('dfc'),'Categorías');menu('fs',$('dfs'),'Subcategorías');menuFiltros()}
+function go(v){
+ for(const x of document.querySelectorAll('section'))x.hidden=x.id!==v;
+ for(const x of document.querySelectorAll('[data-go]'))x.setAttribute('aria-current',x.dataset.go===v);
+ scrollTo(0,0);
+}
+function pick(c){$('fc').value=c;render()}
+function categorias(){
+ const all=[...$('fc').options];
+ $('chips').replaceChildren(...all.map(o=>{const b=el('button','',o.value||'Todas');b.setAttribute('aria-pressed',o.value===$('fc').value);b.onclick=()=>pick(o.value);return b}));
+ const vis=items.filter(i=>!document.body.classList.contains('ro')||!i.oculta);
+ $('tiles').replaceChildren(...all.slice(1).map(o=>{const b=el('button'),f=vis.find(i=>i.categoria===o.value&&i.foto),n=vis.filter(i=>i.categoria===o.value).length;if(!n)return '';if(f){const p=el('img');p.src=FOTOS+f.foto;p.alt='';p.loading='lazy';b.append(p)}b.append(el('span','',o.value+' · '+n));b.onclick=()=>{pick(o.value);go('inicio')};return b}));
+}
+function menus(){categorias();menu('fs',$('dfs'),'Subcategorías');menuFiltros()}
 function render(){
  const q=$('q').value.toLowerCase(),c=$('fc').value,cats=[...new Set(items.map(i=>i.categoria).filter(Boolean))].sort();
  $('fc').replaceChildren(new Option('Todas las categorías',''),...cats.map(x=>new Option(x,x)));
@@ -169,7 +243,7 @@ function render(){
  if(o==='mas'||o==='menos')list.sort((a,b)=>(num(a)-num(b))*(o==='mas'?-1:1));
  else if(o!=='new')list.sort((a,b)=>!a.nombre-!b.nombre||(a.nombre||'').localeCompare(b.nombre||'','es',{numeric:true,sensitivity:'base'})*(o==='za'?-1:1));
  shown=list;
- $('all').hidden=$('none').hidden=!selecting;
+ $('all').hidden=$('none').hidden=!selecting;$('done').hidden=!selecting&&!hideMode;
  $('grid').replaceChildren(...list.map(i=>{
   const b=el('button','card');b.dataset.q=Math.min(5,Math.max(1,+i.cantidad||1));
   let pic;
@@ -184,7 +258,7 @@ function render(){
  $('hidebtn').textContent=hideMode?'Listo':'👁️ Dejar de visualizar';
  $('delsel').hidden=!selecting;$('delsel').disabled=!sel.size||deleting;
  $('delsel').textContent=armed?'¿Segura? Borrar '+sel.size:'🗑️ Borrar ('+sel.size+')';
- if(!items.length)$('grid').replaceChildren(el('p','mut','Aún no hay insignias. ¡Agrega la primera!'));
+ if(!items.length)$('grid').replaceChildren(el('p','mut','Tu vitrina está esperando su primera insignia ✨'));
 }
 function open(i,keep){
  cur=i;sure=false;
@@ -307,7 +381,7 @@ dl={save:async({filename,data})=>{const a=el('a');a.href=URL.createObjectURL(new
 function mode(session){
  logged=!!session;
  document.body.classList.toggle('ro',!logged);
- $('login').textContent=logged?'Salir':'🌸';$('login').setAttribute('aria-label',logged?'Salir':'Entrar');
+ $('login').textContent=logged?'Cerrar sesión':'🌸 Entrar';$('login').setAttribute('aria-label',logged?'Salir':'Entrar');
  $('many').disabled=!logged;$('csv').hidden=false;
  if(!logged){selecting=false;hideMode=false;sel.clear();$('dlg').close()}
  render();
@@ -322,6 +396,15 @@ async function enter(){
 $('lok').onclick=enter;
 $('pass').onkeydown=e=>{if(e.key==='Enter')enter()};
 document.body.classList.add('ro');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+for(const id of ['selbtn','hidebtn'])$(id).addEventListener('click',()=>go('inicio'));
+$('many').addEventListener('change',()=>go('inicio'));
+$('buscar').onclick=()=>{go('inicio');$('q').focus()};
+$('done').onclick=()=>{if(deleting)return;selecting=hideMode=false;sel.clear();say('');render()};
+function tema(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀️ Modo claro':'🌙 Modo nocturno'}
+let guardado='';try{guardado=localStorage.getItem('tema')||''}catch(e){}
+tema(guardado||'light');
+$('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';tema(t);try{localStorage.setItem('tema',t)}catch(e){}};
 sb.auth.onAuthStateChange((e,s)=>mode(s));
 load();
 </script>
