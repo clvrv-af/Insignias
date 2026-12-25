@@ -146,6 +146,8 @@ button:active{transform:scale(.97)}
 .filters>#bcat.atras{flex:0 0 68px;align-self:stretch;display:grid;place-items:center;padding:0}
 #catback{width:68px;height:52px;display:grid;place-items:center;padding:0;border:0;border-radius:14px;background:var(--card);color:var(--ink);margin:14px 0}
 @media(min-width:1000px){body{max-width:1500px;padding-left:40px;padding-right:40px}#grid,#tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+#icons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;margin:auto}@media(min-width:700px){#icons{grid-template-columns:repeat(3,1fr)}}
+#icons a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:0;border-radius:18px;background:var(--card);color:var(--ink)}#icons img{width:100%;max-width:120px;border-radius:24px}
 </style>
 <header><h1>Mis insignias</h1><span class="mut" id="stats">Cargando…</span></header>
 <section id="inicio">
@@ -165,7 +167,7 @@ button:active{transform:scale(.97)}
 <label class="btn">📷 Subir varias fotos<input type="file" id="many" accept="image/*" multiple hidden disabled></label>
 <button id="csv" hidden>Descargar CSV</button>
 <button id="login">🌸 Entrar</button>
-</div></section>
+</div><h3 style="text-align:center">Iconos para descargar</h3><div id="icons"></div></section>
 <nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button id="theme">🌙</button><button data-go="scan">Escanear</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
 <dialog id="ldlg"><label>Correo<input id="email" type="email" autocomplete="username"></label><label>Contraseña<input id="pass" type="password" autocomplete="current-password"></label><div id="lerr" role="alert"></div><div class="bar"><button class="pri" id="lok">Entrar</button><button id="lno">Cerrar</button></div></dialog>
 <dialog id="view">
@@ -470,6 +472,11 @@ async function place(i,loc){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
 sb.auth.onAuthStateChange((e,s)=>{if(!s){$('result').replaceChildren()}});
 $('catback').onclick=()=>{$('fc').value=$('fs').value='';render();go('inicio')};
+// iconos para descargar (carpeta iconos/)
+for(const n of ['Pez','Gato','Conejo','Caramelo','Gorro','Espirales']){
+ const a=el('a'),p=el('img');a.href=p.src='iconos/'+n.toLowerCase()+'.png';a.download='icono-'+n.toLowerCase()+'.png';
+ p.alt='';p.loading='lazy';a.append(p,el('span','',n+' ⬇'));$('icons').append(a);
+}
 sb.auth.onAuthStateChange((e,s)=>mode(s));
 load();
 </script>
