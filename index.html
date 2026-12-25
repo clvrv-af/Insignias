@@ -157,6 +157,40 @@ button:active{transform:scale(.97)}
 #icons a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:0;border-radius:18px;background:var(--card);color:var(--ink)}#icons img{width:100%;max-width:120px;border-radius:24px}
 #icons button[aria-pressed=true]{outline:2.5px solid var(--ink)}#icons img{border:1px solid var(--line)}
 .ro #iconbox{display:none}
+
+/* === Vista de detalle en PC (2 columnas: info izquierda, imagen derecha) === */
+@media (min-width: 900px) {
+  #view {
+    padding: 32px 48px;
+  }
+  #view > * {
+    max-width: 1120px;
+  }
+  #vbody {
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) minmax(400px, 1.15fr);
+    column-gap: 56px;
+    align-items: start;
+    margin-top: 20px;
+  }
+  #vbody > .pic {
+    grid-column: 2;
+    grid-row: 1 / span 12;
+    margin: 0;
+    border-radius: 44px;
+    padding: 32px;
+    aspect-ratio: 1.08 / 1;
+    position: sticky;
+    top: 24px;
+  }
+  #vbody > :not(.pic) {
+    grid-column: 1;
+  }
+  #vbody h2 {
+    margin-top: 0;
+    font-size: 36px;
+  }
+}
 </style>
 <header><h1>Mis insignias</h1><span class="mut" id="stats">Cargando…</span></header>
 <section id="inicio">
