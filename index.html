@@ -190,6 +190,34 @@ button:active{transform:scale(.97)}
     margin-top: 0;
     font-size: 36px;
   }
+  #vbody > div:has(#qr) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 20px;
+    align-items: start;
+    margin-top: 18px;
+  }
+  #vbody > div:has(#qr) > :not(#qr) {
+    grid-column: 1;
+    justify-self: start;
+  }
+  #vbody > div:has(#qr) > p {
+    margin: 0 0 8px;
+  }
+  #vbody > div:has(#qr) > h3 {
+    margin: 0 0 12px;
+  }
+  #vbody #qr {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+  }
+  #vbody #qr svg {
+    margin: 0;
+    width: 190px;
+    max-width: 190px;
+    border-radius: 12px;
+  }
 }
 </style>
 <header><h1>Mis insignias</h1><span class="mut" id="stats">Cargando…</span></header>
