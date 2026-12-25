@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="es">
-<meta name="apple-mobile-web-app-title" content="Insignias">
+<meta name="apple-mobile-web-app-title" content="Archivo">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mis insignias</title>
+<title>Archivo</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Jost:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
 <link rel="manifest" id="mani"><link rel="apple-touch-icon" id="touch"><link rel="icon" type="image/png" id="fav">
 <script>
@@ -219,8 +219,65 @@ button:active{transform:scale(.97)}
     border-radius: 12px;
   }
 }
+
+/* === Pantalla de inicio (Splash) === */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+#splash.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#splash .splash-title {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding-left: 0.28em;
+  color: var(--ink);
+}
+#splash .splash-sig {
+  height: clamp(38px, 9vw, 52px);
+  width: auto;
+  display: block;
+}
+:root[data-theme=dark] #splash .splash-sig,
+:root[data-theme=dark] .firma img {
+  filter: invert(1);
+}
+
+/* === Firma "by Clara." en la parte baja de todas las pestañas === */
+.firma {
+  order: 99;
+  display: flex;
+  justify-content: center;
+  padding: 28px 0 12px;
+  margin-top: auto;
+}
+.firma img {
+  height: 26px;
+  width: auto;
+  opacity: 0.7;
+  display: block;
+}
 </style>
-<header><h1>Mis insignias</h1><span class="mut" id="stats">Cargando…</span></header>
+<div id="splash" aria-hidden="true">
+  <div class="splash-title">ARCHIVO</div>
+  <img class="splash-sig" src="data:image/png;base64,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" alt="by Clara.">
+</div>
+<header><h1>Archivo</h1><span class="mut" id="stats">Cargando…</span></header>
 <section id="inicio">
 <div class="search"><input id="q" placeholder="Busca tu insignia…" aria-label="Buscar"></div>
 <div id="chips"></div>
@@ -239,6 +296,7 @@ button:active{transform:scale(.97)}
 <button id="csv" hidden>Descargar CSV</button>
 <button id="login">🌸 Entrar</button>
 </div><div id="iconbox"><h3 style="text-align:center">Icono de la app</h3><p class="mut" style="text-align:center">Elígelo antes de instalar la app. Si ya está instalada, bórrala y vuelve a agregarla.</p><div id="icons"></div></div></section>
+<footer class="firma"><img src="data:image/png;base64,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" alt="by Clara."></footer>
 <nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button id="theme">🌙</button><button data-go="scan">Escanear</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
 <dialog id="ldlg"><label>Correo<input id="email" type="email" autocomplete="username"></label><label>Contraseña<input id="pass" type="password" autocomplete="current-password"></label><div id="lerr" role="alert"></div><div class="bar"><button class="pri" id="lok">Entrar</button><button id="lno">Cerrar</button></div></dialog>
 <dialog id="view">
@@ -576,4 +634,7 @@ addEventListener('pagehide',()=>{
 });
 sb.auth.onAuthStateChange((e,s)=>mode(s));
 load();
+
+// ocultar pantalla de inicio (splash) suavemente
+setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('hide');setTimeout(()=>s.remove(),500)}},1400);
 </script>
