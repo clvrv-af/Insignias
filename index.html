@@ -235,7 +235,6 @@ function render(){
  $('dfs').hidden=!$('fc').value||!subs.length;
  menus();
  const list=items.filter(i=>(!$('fc').value||i.categoria===$('fc').value)&&(!$('fs').value||i.subcategoria===$('fs').value)&&(!n||(n==='1'?num(i)===1:num(i)>1))&&(!document.body.classList.contains('ro')||!i.oculta)&&F.map(f=>i[f]||'').join(' ').toLowerCase().includes(q));
- if(list.length<items.length)$('stats').textContent+=' · Viendo: '+list.length+' distintas, '+list.reduce((t,i)=>t+num(i),0)+' en total';
  if($('view').open){const v=items.find(i=>i.id===viewing.id);if(v)show(v);else $('view').close()}
  const o=$('ord').value;
  if(o==='mas'||o==='menos')list.sort((a,b)=>(num(a)-num(b))*(o==='mas'?-1:1));
