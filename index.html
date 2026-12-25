@@ -390,6 +390,7 @@ async function load(){
  const r=await sb.from('insignias').select('*').order('creada',{ascending:false}).range(0,999);
  if(r.error){say('No se pudieron cargar: '+r.error.message);return}
  items=r.data;$('add').disabled=false;render();
+ await restaurar();
 }
 db={collection:t=>({doc:id=>({
  set:async d=>{ok(await sb.from(t).upsert({...d,id}));await load()},
@@ -484,10 +485,32 @@ $('catback').onclick=()=>{$('fc').value=$('fs').value='';render();go('inicio')};
 for(const n of ['Pez','Gato','Conejo','Caramelo','Gorro','Espirales']){
  const id=n.toLowerCase(),on=id===ICONO,x=el('button'),p=el('img');p.src='iconos/'+id+'-192.png';p.alt='';
  x.setAttribute('aria-pressed',on);x.append(p,el('span','',n+(on?' ✓':'')));
- x.onclick=()=>{try{localStorage.setItem('icono',id);sessionStorage.setItem('volver','ajustes')}catch(e){alert('Tu navegador no permite guardar la elección.');return}location.reload()};
+ x.onclick=()=>{try{localStorage.setItem('icono',id);0}catch(e){alert('Tu navegador no permite guardar la elección.');return}location.reload()};
  $('icons').append(x);
 }
-try{if(sessionStorage.getItem('volver')){sessionStorage.removeItem('volver');go('ajustes')}}catch(e){}
+// al recargar se vuelve a la misma página, con los mismos filtros y ficha
+let GUARDADO=null,restaurado=false;
+try{GUARDADO=JSON.parse(sessionStorage.getItem('pagina'))}catch(e){}
+if(GUARDADO)for(const x of document.querySelectorAll('section'))x.hidden=x.id!==GUARDADO.v;
+async function restaurar(){
+ if(restaurado)return;
+ const g=GUARDADO;
+ if(g){
+  const sesion=(await sb.auth.getSession()).data.session;
+  go(g.v==='scan'&&!sesion?'inicio':g.v);
+  if(g.v==='inicio'){
+   const [q,fc,fs,fq,ord]=g.f;
+   $('q').value=q;$('fc').value=fc;render();$('fs').value=fs;$('fq').value=fq;$('ord').value=ord;render();
+  }
+  const i=items.find(i=>i.id===g.ver);if(i)show(i);
+ }
+ restaurado=true;
+}
+addEventListener('pagehide',()=>{
+ if(!restaurado)return;
+ const v=[...document.querySelectorAll('section')].find(x=>!x.hidden);
+ try{sessionStorage.setItem('pagina',JSON.stringify({v:v.id,f:['q','fc','fs','fq','ord'].map(id=>$(id).value),ver:$('view').open&&viewing?viewing.id:null}))}catch(e){}
+});
 sb.auth.onAuthStateChange((e,s)=>mode(s));
 load();
 </script>
