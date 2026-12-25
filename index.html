@@ -140,12 +140,15 @@ button:active{transform:scale(.97)}
 .card[data-q="1"] .info>span{background:#F8F9FC}
 .filters{display:flex}.filters>.dd{flex:1;min-width:0}.filters .dd summary{display:block;box-sizing:border-box;text-align:center}.filters .dd:last-of-type .opts{left:auto;right:0}
 #tabs{flex-wrap:wrap}#qr svg,#scan img{display:block;margin:10px auto;max-width:220px;width:100%;height:auto}#qr svg{background:#fff}#reader{max-width:420px;margin:12px auto}#result{max-width:420px;margin:auto;text-align:center}#result textarea{width:100%;box-sizing:border-box}
+#tabs #theme{width:44px;padding:0;display:grid;place-items:center}
+.filters>#bcat{flex:1;min-width:0;border:0;border-radius:14px;background:var(--card);color:var(--ink);padding:22px 6px;font-size:16px}
+.ro #tabs [data-go=scan]{display:none}
 </style>
 <header><h1>Mis insignias</h1><span class="mut" id="stats">Cargando…</span></header>
 <section id="inicio">
 <div class="search"><input id="q" placeholder="Busca tu insignia…" aria-label="Buscar"></div>
 <div id="chips"></div>
-<div class="bar filters"><details class="dd" id="dfc" hidden><summary>Categorías ▾</summary><div class="opts"></div></details><details class="dd" id="dfs" hidden><summary>Subcategorías ▾</summary><div class="opts"></div></details><details class="dd" id="dfq"><summary>Cantidad ▾</summary><div class="opts"></div></details><details class="dd" id="dfo"><summary>Ordenar ▾</summary><div class="opts"></div></details>
+<div class="bar filters"><button type="button" id="bcat" data-go="cats_v">Categorías</button><details class="dd" id="dfc" hidden><summary>Categorías ▾</summary><div class="opts"></div></details><details class="dd" id="dfs" hidden><summary>Subcategorías ▾</summary><div class="opts"></div></details><details class="dd" id="dfq"><summary>Cantidad ▾</summary><div class="opts"></div></details><details class="dd" id="dfo"><summary>Ordenar ▾</summary><div class="opts"></div></details>
 <select id="fc" hidden></select><select id="fs" hidden></select><select id="fq" hidden aria-label="Cantidad"><option value="">Cualquier cantidad</option><option value="1">Solo 1</option><option value="rep">Repetidas (2 o más)</option></select><select id="ord" hidden aria-label="Orden"><option value="az">A → Z</option><option value="za">Z → A</option><option value="new">Recientes</option><option value="mas">Mayor cantidad</option><option value="menos">Menor cantidad</option></select></div>
 <div class="bar"><button id="all" hidden>Seleccionar todo</button><button id="none" hidden>Deseleccionar todo</button><button id="delsel" hidden></button><button class="pri" id="done" hidden>Listo</button></div>
 <div id="msg" role="status"></div>
@@ -158,10 +161,9 @@ button:active{transform:scale(.97)}
 <button id="hidebtn">👁️ Dejar de visualizar</button>
 <label class="btn">📷 Subir varias fotos<input type="file" id="many" accept="image/*" multiple hidden disabled></label>
 <button id="csv" hidden>Descargar CSV</button>
-<button id="theme">🌙 Modo nocturno</button>
 <button id="login">🌸 Entrar</button>
 </div></section>
-<nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button data-go="cats_v" aria-label="Categorías">Categorías</button><button data-go="scan">Escanear</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
+<nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button id="theme">🌙</button><button data-go="scan">Escanear</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
 <dialog id="ldlg"><label>Correo<input id="email" type="email" autocomplete="username"></label><label>Contraseña<input id="pass" type="password" autocomplete="current-password"></label><div id="lerr" role="alert"></div><div class="bar"><button class="pri" id="lok">Entrar</button><button id="lno">Cerrar</button></div></dialog>
 <dialog id="view">
 <div style="display:flex;justify-content:space-between"><button id="vclose" aria-label="Volver">‹ Volver</button><button id="vedit">✏️ Editar</button></div>
@@ -381,6 +383,7 @@ function mode(session){
  $('login').textContent=logged?'Cerrar sesión':'🌸 Entrar';$('login').setAttribute('aria-label',logged?'Salir':'Entrar');
  $('many').disabled=!logged;$('csv').hidden=false;
  if(!logged){selecting=false;hideMode=false;sel.clear();$('dlg').close()}
+ if(!logged&&!$('scan').hidden)go('inicio');
  render();
 }
 $('login').onclick=async()=>{if(logged)await sb.auth.signOut();else $('ldlg').showModal()};
@@ -393,12 +396,15 @@ async function enter(){
 $('lok').onclick=enter;
 $('pass').onkeydown=e=>{if(e.key==='Enter')enter()};
 document.body.classList.add('ro');
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.go==='inicio'){for(const id of ['q','fc','fs','fq'])$(id).value='';render()}
+ go(b.dataset.go);
+});
 for(const id of ['selbtn','hidebtn'])$(id).addEventListener('click',()=>go('inicio'));
 $('many').addEventListener('change',()=>go('inicio'));
 $('buscar').onclick=()=>{go('inicio');$('q').focus()};
 $('done').onclick=()=>{if(deleting)return;selecting=hideMode=false;sel.clear();say('');render()};
-function tema(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀️ Modo claro':'🌙 Modo nocturno'}
+function tema(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀️':'🌙';$('theme').setAttribute('aria-label',t==='dark'?'Modo claro':'Modo nocturno')}
 let guardado='';try{guardado=localStorage.getItem('tema')||''}catch(e){}
 tema(guardado||'light');
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';tema(t);try{localStorage.setItem('tema',t)}catch(e){}};
