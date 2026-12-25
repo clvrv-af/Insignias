@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mis insignias</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Jost:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="manifest" id="mani"><link rel="apple-touch-icon" id="touch"><link rel="icon" type="image/png" id="fav">
+<script>
+let ICONO='pez';try{ICONO=localStorage.getItem('icono')||ICONO}catch(e){}
+document.getElementById('mani').href='manifest-'+ICONO+'.json';
+document.getElementById('touch').href='iconos/'+ICONO+'-180.png';
+document.getElementById('fav').href='iconos/'+ICONO+'-192.png';
+</script>
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#222;--mut:#6b675f;--line:#ddd8cc;--acc:#2f6b4f;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 :root[data-theme=dark]{--bg:#171915;--card:#22251f;--ink:#eee;--mut:#a5a89f;--line:#393d34;--acc:#8fd0ac;--on:#10261b;color-scheme:dark}
@@ -148,6 +155,7 @@ button:active{transform:scale(.97)}
 @media(min-width:1000px){body{max-width:1500px;padding-left:40px;padding-right:40px}#grid,#tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 #icons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;margin:auto}@media(min-width:700px){#icons{grid-template-columns:repeat(3,1fr)}}
 #icons a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:0;border-radius:18px;background:var(--card);color:var(--ink)}#icons img{width:100%;max-width:120px;border-radius:24px}
+#icons button[aria-pressed=true]{outline:2.5px solid var(--ink)}#icons img{border:1px solid var(--line)}
 </style>
 <header><h1>Mis insignias</h1><span class="mut" id="stats">Cargando…</span></header>
 <section id="inicio">
@@ -167,7 +175,7 @@ button:active{transform:scale(.97)}
 <label class="btn">📷 Subir varias fotos<input type="file" id="many" accept="image/*" multiple hidden disabled></label>
 <button id="csv" hidden>Descargar CSV</button>
 <button id="login">🌸 Entrar</button>
-</div><h3 style="text-align:center">Iconos para descargar</h3><div id="icons"></div></section>
+</div><h3 style="text-align:center">Icono de la app</h3><p class="mut" style="text-align:center">Elígelo antes de instalar la app. Si ya está instalada, bórrala y vuelve a agregarla.</p><div id="icons"></div></section>
 <nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button id="theme">🌙</button><button data-go="scan">Escanear</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
 <dialog id="ldlg"><label>Correo<input id="email" type="email" autocomplete="username"></label><label>Contraseña<input id="pass" type="password" autocomplete="current-password"></label><div id="lerr" role="alert"></div><div class="bar"><button class="pri" id="lok">Entrar</button><button id="lno">Cerrar</button></div></dialog>
 <dialog id="view">
@@ -472,11 +480,14 @@ async function place(i,loc){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
 sb.auth.onAuthStateChange((e,s)=>{if(!s){$('result').replaceChildren()}});
 $('catback').onclick=()=>{$('fc').value=$('fs').value='';render();go('inicio')};
-// iconos para descargar (carpeta iconos/)
+// elegir el icono de la app
 for(const n of ['Pez','Gato','Conejo','Caramelo','Gorro','Espirales']){
- const a=el('a'),p=el('img');a.href=p.src='iconos/'+n.toLowerCase()+'.png';a.download='icono-'+n.toLowerCase()+'.png';
- p.alt='';p.loading='lazy';a.append(p,el('span','',n+' ⬇'));$('icons').append(a);
+ const id=n.toLowerCase(),on=id===ICONO,x=el('button'),p=el('img');p.src='iconos/'+id+'-192.png';p.alt='';
+ x.setAttribute('aria-pressed',on);x.append(p,el('span','',n+(on?' ✓':'')));
+ x.onclick=()=>{try{localStorage.setItem('icono',id);sessionStorage.setItem('volver','ajustes')}catch(e){alert('Tu navegador no permite guardar la elección.');return}location.reload()};
+ $('icons').append(x);
 }
+try{if(sessionStorage.getItem('volver')){sessionStorage.removeItem('volver');go('ajustes')}}catch(e){}
 sb.auth.onAuthStateChange((e,s)=>mode(s));
 load();
 </script>
