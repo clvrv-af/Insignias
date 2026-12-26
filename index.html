@@ -323,6 +323,8 @@ button:active{transform:scale(.97)}
 #tabs #grupo>[hidden],.ro #tabs #grupo>#csv,.ro #tabs #grupo>#selbtn,.ro #tabs #grupo>#hidebtn,.ro #tabs #grupo>#add,.ro #tabs #grupo>label{display:none!important}
 #tabs #grupo>[aria-pressed=true]{background:var(--acc);color:var(--on)}
 @media(max-width:430px){#tabs #grupo{gap:6px}}
+.cambio input{width:90px;margin-right:8px}.cambio button{margin:4px}
+#cod{max-width:200px}
 </style>
 <div id="splash" aria-hidden="true">
   <div class="splash-title">ARCHIVO</div>
@@ -339,7 +341,7 @@ button:active{transform:scale(.97)}
 <div id="grid"></div>
 </section>
 <section id="cats_v" hidden><button type="button" id="catback" aria-label="Volver"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div id="tiles"></div></section>
-<section id="scan" hidden><h2>Escanear</h2><div class="bar" style="justify-content:center"><button class="pri" id="cam">Abrir cámara</button></div><div id="reader"></div><div id="result" aria-live="polite"></div></section>
+<section id="scan" hidden><h2>Escanear</h2><div class="bar" style="justify-content:center"><button class="pri" id="cam">Abrir cámara</button></div><div class="bar" style="justify-content:center"><input id="cod" inputmode="numeric" autocomplete="off" placeholder="Código de 6 dígitos" aria-label="Código de la insignia"><button type="button" id="codbtn">Buscar</button></div><div id="reader"></div><div id="result" aria-live="polite"></div></section>
 <section id="ajustes" hidden><h2>Ajustes</h2><div class="rows">
 <button id="login">🌸 Entrar</button>
 </div><div id="iconbox"><h3 style="text-align:center">Icono de la app</h3><p class="mut" style="text-align:center">Elígelo antes de instalar la app. Si ya está instalada, bórrala y vuelve a agregarla.</p><div id="icons"></div></div></section>
@@ -636,8 +638,35 @@ async function found(code){
  const i=r.data,loc=el('div');out.replaceChildren();
  if(i.foto){const p=el('img');p.src=FOTOS+i.foto;p.alt='';out.append(p)}
  out.append(el('h2','',i.nombre||'Sin nombre'),el('p','','Código: '+code),el('p','mut',[i.categoria,i.subcategoria,'x'+(i.cantidad||1),i.origen,i.anio].filter(Boolean).join(' · ')),el('p','',i.notas||''),loc);
+ if(logged)out.append(await cambios(i));
  place(i,loc);
 }
+// intercambios: entregar resta, recibir suma; Supabase guarda el historial
+async function cambios(i,aviso){
+ const box=el('div','cambio'),n=el('input'),dar=el('button','pri','Entregué'),rec=el('button','','Recibí'),msg=el('p','',aviso||''),tot=el('p','mut');
+ n.type='number';n.min=1;n.value=1;n.setAttribute('aria-label','Cantidad a intercambiar');msg.setAttribute('role','status');
+ const mover=async signo=>{
+  const c=Number(n.value);
+  if(!Number.isInteger(c)||c<1){msg.textContent='Escribe una cantidad válida.';return}
+  dar.disabled=rec.disabled=true;
+  const r=await sb.rpc('registrar_intercambio',{p_codigo:String(i.codigo),p_cantidad:signo*c});
+  if(r.error){msg.textContent='No se pudo registrar: '+r.error.message;dar.disabled=rec.disabled=false;return}
+  i.cantidad=r.data;await load();
+  box.replaceWith(await cambios(i,(signo<0?'Entregaste ':'Recibiste ')+c+'. Ahora tienes '+r.data+'.'));
+ };
+ dar.type=rec.type='button';dar.onclick=()=>mover(-1);rec.onclick=()=>mover(1);
+ const h=await sb.from('intercambios').select('insignia_id,cantidad');
+ if(h.error)tot.textContent='No se pudo leer el historial: '+h.error.message;
+ else{
+  const suma=(l,signo)=>l.reduce((t,x)=>t+(x.cantidad*signo>0?Math.abs(x.cantidad):0),0),m=h.data.filter(x=>x.insignia_id===String(i.id));
+  tot.textContent='Esta insignia: '+suma(m,-1)+' entregadas, '+suma(m,1)+' recibidas. En total: '+suma(h.data,-1)+' entregadas, '+suma(h.data,1)+' recibidas.';
+ }
+ box.append(el('h3','','Intercambiar'),el('p','','Tienes '+(i.cantidad||1)),n,dar,rec,msg,tot);
+ return box;
+}
+const porCodigo=async()=>{const v=$('cod').value.trim();if(!v)return;await stopCam();$('cod').value='';$('result').replaceChildren();await found(v);$('cod').focus()};
+$('codbtn').onclick=porCodigo;
+$('cod').onkeydown=e=>{if(e.key==='Enter')porCodigo()};
 async function place(i,loc){
  const {data:{session}}=await sb.auth.getSession();
  if(!session){loc.textContent='Inicia sesión y vuelve a escanear para ver la ubicación.';return}
