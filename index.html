@@ -309,6 +309,8 @@ button:active{transform:scale(.97)}
 /* === Compartir === */
 #tabs #share{width:44px;padding:0;display:grid;place-items:center}
 #sdlg h3{margin:0 0 12px}
+#sdlg #sh-close{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;display:grid;place-items:center;border:0;border-radius:999px;background:none;font-size:18px}
+#sdlg h3{padding-right:40px}
 #sh-qr{background:#fff;border-radius:14px;padding:8px}
 #sh-qr svg{display:block;width:100%;height:auto}
 #sh-url{width:100%;margin-top:10px}
@@ -342,10 +344,11 @@ button:active{transform:scale(.97)}
 <nav id="tabs"><button data-go="inicio" aria-current="true" aria-label="Inicio">Inicio</button><button id="theme">🌙</button><button type="button" id="share" aria-label="Compartir" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button data-go="scan">Escanear</button><button id="add" disabled aria-label="Agregar">+</button><button id="buscar" hidden></button><button data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg></button></nav>
 <dialog id="ldlg"><label>Correo<input id="email" type="email" autocomplete="username"></label><label>Contraseña<input id="pass" type="password" autocomplete="current-password"></label><div id="lerr" role="alert"></div><div class="bar"><button class="pri" id="lok">Entrar</button><button id="lno">Cerrar</button></div></dialog>
 <dialog id="sdlg" aria-labelledby="sh-title">
+<button type="button" id="sh-close" aria-label="Cerrar" title="Cerrar">✕</button>
 <h3 id="sh-title">Comparte Archivo</h3>
 <div id="sh-qr" role="img" aria-label="Código QR del enlace"></div>
 <input id="sh-url" readonly aria-label="Enlace">
-<div class="bar"><button type="button" class="pri" id="sh-copy">Copiar enlace</button><button type="button" id="sh-send">Enviar…</button><button type="button" id="sh-close">Cerrar</button></div>
+<div class="bar"><button type="button" class="pri" id="sh-copy">Copiar enlace</button><button type="button" id="sh-send">Enviar…</button></div>
 <div id="sh-msg" role="status"></div>
 </dialog>
 <dialog id="view">
