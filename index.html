@@ -695,7 +695,15 @@ addEventListener('pagehide',()=>{
  const v=[...document.querySelectorAll('section')].find(x=>!x.hidden);
  try{sessionStorage.setItem('pagina',JSON.stringify({v:v.id,f:['q','fc','fs','fq','ord'].map(id=>$(id).value),ver:$('view').open&&viewing?viewing.id:null}))}catch(e){}
 });
-sb.auth.onAuthStateChange((e,s)=>mode(s));
+// solo las cuentas de la familia (función es_familia en Supabase) pueden quedar con sesión iniciada
+async function permitir(s){
+ const r=await sb.rpc('es_familia');
+ if(r.data===true){mode(s);return}
+ await sb.auth.signOut({scope:'local'});
+ $('lerr').textContent=r.error?'No se pudo comprobar el acceso. Intenta otra vez.':'Esta cuenta no tiene acceso.';
+ if(!$('ldlg').open)$('ldlg').showModal();
+}
+sb.auth.onAuthStateChange((e,s)=>{if(!s)return mode(null);setTimeout(()=>permitir(s),0)});
 load();
 
 // ocultar pantalla de inicio (splash) suavemente
